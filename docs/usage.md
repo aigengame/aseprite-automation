@@ -26,13 +26,9 @@ limits. Use each command's `--help` and `--schema` for its installed contract.
 ## Install and discover the runtime
 
 SPA requires Python 3.13 or later and a separate Aseprite installation. From the
-root of a source checkout, hydrate the Git LFS files before installation. The
-packaged `.aseprite` probe fixtures and example assets need their actual binary
-contents.
+root of a source checkout, install the development dependencies:
 
 ```sh
-git lfs install
-git lfs pull
 uv sync
 ```
 

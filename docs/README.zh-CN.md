@@ -1,4 +1,4 @@
-<!-- spa-readme-i18n: source=README.md sha256=8f306cc696d4c2c92c7e55ba66073a095afe5bee15861eff059171c34d62a579 -->
+<!-- spa-readme-i18n: source=README.md sha256=2a8f5f80ae553a759dc9830e73f9230dc05473a07b3fe395687f1bfbc760179e -->
 
 # SPA — 面向 AI 智能体的 Aseprite 自动化工具
 
@@ -109,19 +109,14 @@ spa version
 <a id="install-the-current-development-version"></a>
 ### 安装当前开发版本
 
-先安装 [Git LFS](https://git-lfs.com/)，再运行：
-
 ```sh
-git clone --branch dev https://github.com/aigengame/aseprite-automation.git
+git clone https://github.com/aigengame/aseprite-automation.git
 cd aseprite-automation
-git lfs install
-git lfs pull
 uv tool install --python 3.13 .
 spa version
 ```
 
-Git LFS 用于获取原生能力探针的测试素材和示例资产。
-开发分支可能包含尚未发布的能力。
+默认分支包含探针测试素材和示例，也可能包含尚未发布的改动。
 若要参与源码开发，使用 `uv sync` 和 `uv run spa`；详见
 [使用指南](https://github.com/aigengame/aseprite-automation/blob/main/docs/usage.md)。
 

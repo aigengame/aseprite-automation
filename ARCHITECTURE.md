@@ -699,7 +699,7 @@ relative packaged path. The runtime uses the logical name for its temporary
 workspace and the path for loading. Probe and Plan dependencies remain explicit;
 the runtime does not discover resources recursively. The installed-package check
 compares all nested Kernel files with source bytes outside the checkout, including
-real LFS fixture content. This inventory verifies the distribution and is not an
+the binary probe fixtures. This inventory verifies the distribution and is not an
 Operation registry.
 
 Add a module only with a complete functional slice. Tile Authoring owns

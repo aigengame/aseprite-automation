@@ -134,7 +134,8 @@ jobs:
         with:
           ref: ${{ fromJSON(needs.admission.outputs.target).sha }}
           path: native-target
-          lfs: true
+          # An older draft can still refer to a source tree with LFS pointers.
+          lfs: ${{ fromJSON(needs.admission.outputs.target).sha != github.sha }}
           persist-credentials: false
 
       - name: Run the shared native shard

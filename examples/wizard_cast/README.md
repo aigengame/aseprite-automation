@@ -23,9 +23,6 @@ Godot consumer; it is not baked into the reusable art.
 
 ## Reuse the assets
 
-Run `git lfs pull` after checkout. PNG and Aseprite files use the repository's
-Git LFS rules.
-
 | Artifact | Purpose |
 | --- | --- |
 | `recipe.json` and `art.py` | Finite art inputs and deterministic sampling into integer pixels. |

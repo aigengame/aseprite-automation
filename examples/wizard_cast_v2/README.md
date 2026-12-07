@@ -22,7 +22,6 @@ The viewport is 384×288 with nearest filtering and integer display scaling.
 | `godot/content/wizard_assets/` | Bundle schema 1, 161 component PNGs and 32 review-scene PNGs. |
 | `evidence/` | Input handoff, technical checks and review materials. Human acceptance is separate. |
 
-All PNG and Aseprite files use Git LFS. Run `git lfs pull` after checkout.
 The bundle owns actual dimensions, anchors, phases and muzzle position. Place a
 component at `world_position - anchor`; wizard uses a foot anchor, target a
 bullseye, and projectile its head. Scene shake and projectile world travel are
