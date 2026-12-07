@@ -515,8 +515,13 @@ See GitHub's [runner-group access documentation](https://docs.github.com/en/acti
 Provision the runner as a dedicated, non-root account on a Linux host with Git,
 Python 3, Bash and the runtime's shared libraries. The account needs a
 writable workspace and outbound access for Actions, Git checkout and locked
-Python dependencies. Verifying an older draft that uses LFS also requires Git LFS. The action installs uv and managed Python 3.13; it
-neither runs sudo nor installs operating-system libraries.
+Python dependencies. The setup action installs uv and managed Python 3.13
+without invoking sudo or installing operating-system libraries.
+
+When a draft's target SHA differs from the main push SHA that triggered the
+workflow, checkout uses the Git LFS client. Allow outbound access to the
+repository's Git LFS endpoint so the runner can download that revision's LFS
+assets.
 
 Install Aseprite privately outside the checkout, runner temporary directory and
 cache paths. Set `SPA_TEST_ASEPRITE` in each runner service's environment to the
