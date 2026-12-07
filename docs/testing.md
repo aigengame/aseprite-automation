@@ -173,9 +173,6 @@ the exact previously admitted local file. They skip when it is unset; tests do n
 search the host or download that file. Normal CI needs only the bundled CC0 reference.
 See [#194 evidence](evidence/issue-194-redistributable-profile.md).
 
-Tests that read retained example PNGs, such as the wizard tests in `tests/export/`,
-need the Git LFS content. Fetch the Git LFS assets first.
-
 ### CLI and MCP text entries
 
 The [process text policy](usage.md#process-text-encoding) applies to the CLI and
@@ -516,10 +513,14 @@ restriction is an external prerequisite, not something a YAML label can enforce.
 See GitHub's [runner-group access documentation](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access).
 
 Provision the runner as a dedicated, non-root account on a Linux host with Git,
-Git LFS, Python 3, Bash and the runtime's shared libraries. The account needs a
-writable workspace and outbound access for Actions, repository/LFS checkout and
-locked Python dependencies. The action installs uv and managed Python 3.13; it
-neither runs sudo nor installs operating-system libraries.
+Python 3, Bash and the runtime's shared libraries. The account needs a
+writable workspace and outbound access for Actions, Git checkout and locked
+Python dependencies. The setup action installs uv and managed Python 3.13
+without invoking sudo or installing operating-system libraries.
+
+To verify a draft whose target SHA differs from the triggering main push SHA,
+install Git LFS on the runner and allow outbound access to the repository's
+Git LFS endpoint.
 
 Install Aseprite privately outside the checkout, runner temporary directory and
 cache paths. Set `SPA_TEST_ASEPRITE` in each runner service's environment to the
@@ -598,8 +599,7 @@ tests do not execute.
 
 The [wizard example](../examples/wizard_cast/README.md) has two real-runtime tests:
 a small component geometry proof and one complete fresh build against the checked-in
-delivery. Fetch its Git LFS assets before this local
-check. The full build is marked `e2e` and `slow` and follows the opt-in policy above.
+delivery. The full build is marked `e2e` and `slow` and follows the opt-in policy above.
 A reference macOS build takes about four minutes; one
 Linux CI observation took 329.6 seconds, compared with 6.7 seconds for the small
 probe. These are measurements, not time limits. Explicit double builds remain

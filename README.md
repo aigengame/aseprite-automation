@@ -106,19 +106,15 @@ You can also install a wheel from a
 
 ### Install the current development version
 
-Install [Git LFS](https://git-lfs.com/), then run:
-
 ```sh
-git clone --branch dev https://github.com/aigengame/aseprite-automation.git
+git clone https://github.com/aigengame/aseprite-automation.git
 cd aseprite-automation
-git lfs install
-git lfs pull
 uv tool install --python 3.13 .
 spa version
 ```
 
-Git LFS retrieves the native probe fixtures and example assets. The development
-branch may include capabilities that are not in the latest release.
+The default branch includes the probe fixtures and examples and may contain
+changes since the latest release.
 For source development, use `uv sync` and `uv run spa`; see the
 [usage guide](https://github.com/aigengame/aseprite-automation/blob/main/docs/usage.md).
 

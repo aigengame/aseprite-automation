@@ -18,9 +18,6 @@ def test_retained_wizard_scene_exports_gem_component_without_authoring_copy(
 ) -> None:
     source = EXAMPLE / "source/wizard_scene.aseprite"
     before = source.read_bytes()
-    assert not before.startswith(b"version https://git-lfs.github.com/spec/v1"), (
-        "This retained-asset test requires Git LFS content"
-    )
     definition = json.loads((EXAMPLE / "recipe.json").read_text())["export"][
         "components"
     ]["gem"]

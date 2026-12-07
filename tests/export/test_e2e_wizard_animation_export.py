@@ -64,9 +64,6 @@ def test_retained_wizard_sequence_preserves_order_canvas_and_decoded_pixels(
 ) -> None:
     source = EXAMPLE / "source" / f"{source_name}.aseprite"
     original = source.read_bytes()
-    assert not original.startswith(b"version https://git-lfs.github.com/spec/v1"), (
-        "This retained-asset test requires Git LFS content"
-    )
     output = tmp_path / component
     output.mkdir()
     result = _export(
