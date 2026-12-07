@@ -16,3 +16,6 @@
 *.bin binary
 *.exr binary
 *.aseprite binary
+
+# To track a future asset in Git LFS, add its path-specific rule below.
+# Configure each CI or Release checkout that reads the asset to fetch its contents.

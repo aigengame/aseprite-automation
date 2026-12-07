@@ -518,10 +518,9 @@ writable workspace and outbound access for Actions, Git checkout and locked
 Python dependencies. The setup action installs uv and managed Python 3.13
 without invoking sudo or installing operating-system libraries.
 
-When a draft's target SHA differs from the main push SHA that triggered the
-workflow, checkout uses the Git LFS client. Allow outbound access to the
-repository's Git LFS endpoint so the runner can download that revision's LFS
-assets.
+To verify a draft whose target SHA differs from the triggering main push SHA,
+install Git LFS on the runner and allow outbound access to the repository's
+Git LFS endpoint.
 
 Install Aseprite privately outside the checkout, runner temporary directory and
 cache paths. Set `SPA_TEST_ASEPRITE` in each runner service's environment to the
