@@ -2,7 +2,7 @@
 
 **Simple. Stable. Congruent.**
 
-![SPA: Sun Wukong relaxes in a spa while memories of Havoc in Heaven become pixel art layers and animation frames](https://raw.githubusercontent.com/aigengame/aseprite-automation/2eec52707c2de90127e47f0a8a7d384967bfdd82/docs/assets/hero-wukong-spa-heaven.png)
+[![SPA: Sun Wukong relaxes in a spa while memories of Havoc in Heaven become pixel art layers and animation frames](https://raw.githubusercontent.com/aigengame/aseprite-automation/2eec52707c2de90127e47f0a8a7d384967bfdd82/docs/assets/hero-wukong-spa-heaven.png)][spa-home]
 
 **Create, edit, verify, and export pixel art and sprite animations with AI agents.**
 
@@ -17,8 +17,11 @@ GIFs, sprite sheets, and tile assets for your game.
 
 **Read this in:** English · [简体中文](https://github.com/aigengame/aseprite-automation/blob/main/docs/README.zh-CN.md)
 
+**[Product overview][spa-home]** ·
 [Quick start](#quick-start) · [Usage guide](https://github.com/aigengame/aseprite-automation/blob/main/docs/usage.md) ·
 [Examples](#examples) · [MCP setup](https://github.com/aigengame/aseprite-automation/blob/main/docs/mcp.md)
+
+[spa-home]: https://aigengame.xyz/aseprite-automation/
 
 ## TL;DR
 
