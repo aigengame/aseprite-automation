@@ -44,6 +44,8 @@ dependencies = [
 ]
 
 [project.urls]
+Homepage = "https://aigengame.xyz/aseprite-automation/"
+"AIGen Game" = "https://aigengame.xyz/"
 Repository = "https://github.com/aigengame/aseprite-automation"
 Issues = "https://github.com/aigengame/aseprite-automation/issues"
 Changelog = "https://github.com/aigengame/aseprite-automation/blob/main/CHANGELOG.md"

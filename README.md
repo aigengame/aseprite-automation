@@ -17,6 +17,7 @@ GIFs, sprite sheets, and tile assets for your game.
 
 **Read this in:** English · [简体中文](https://github.com/aigengame/aseprite-automation/blob/main/docs/README.zh-CN.md)
 
+**[Pixel art showcase](https://aigengame.xyz/aseprite-automation/)** ·
 [Quick start](#quick-start) · [Usage guide](https://github.com/aigengame/aseprite-automation/blob/main/docs/usage.md) ·
 [Examples](#examples) · [MCP setup](https://github.com/aigengame/aseprite-automation/blob/main/docs/mcp.md)
 

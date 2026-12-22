@@ -1,4 +1,4 @@
-<!-- spa-readme-i18n: source=README.md sha256=2a8f5f80ae553a759dc9830e73f9230dc05473a07b3fe395687f1bfbc760179e -->
+<!-- spa-readme-i18n: source=README.md sha256=7970ad12d887f3de11da89691107322fe4acb7a80eec785c8fb5b64c79d5e7f0 -->
 
 # SPA — 面向 AI 智能体的 Aseprite 自动化工具
 
@@ -19,6 +19,7 @@ SPA 通过 CLI、Agent Skill 和 MCP 服务，将 Aseprite 接入智能体工作
 
 **阅读语言：** [English](../README.md) · 简体中文
 
+**[像素画作品展示](https://aigengame.xyz/zh/aseprite-automation/)** ·
 [快速上手](#quick-start) · [使用指南](https://github.com/aigengame/aseprite-automation/blob/main/docs/usage.md) ·
 [示例项目](#examples) · [MCP 配置](https://github.com/aigengame/aseprite-automation/blob/main/docs/mcp.md)
 
