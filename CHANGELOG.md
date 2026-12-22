@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/aigengame/aseprite-automation/compare/v0.5.2...v0.5.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **packaging:** link the SPA homepage from PyPI, READMEs and GitHub Releases ([#318](https://github.com/aigengame/aseprite-automation/issues/318)) ([4724197](https://github.com/aigengame/aseprite-automation/commit/47241971b06ee113c56f4e0b08f6405400c9778f))
+
 ## [0.5.2](https://github.com/aigengame/aseprite-automation/compare/v0.5.1...v0.5.2) (2026-10-24)
 
 
