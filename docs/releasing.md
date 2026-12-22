@@ -13,9 +13,10 @@ original setup and first-publication acceptance requirements.
 
 ## Release authorities
 
-- `pyproject.toml` owns the package description and keywords. Its `readme` field
-  selects `README.md` as the package's long description. The build backend projects
-  these fields into wheel and sdist metadata for PyPI; no separate PyPI copy exists.
+- `pyproject.toml` owns the package description, keywords and project URLs.
+  Its `readme` field selects `README.md` as the package's long description.
+  The build backend includes these fields in wheel and sdist metadata for PyPI.
+  The publication test checks the showcase link against `Homepage` in `[project.urls]`.
   GitHub About and Topics mirror the project description and keywords. When editing
   those fields, synchronize the repository settings from the same values.
 - `release-please-config.json` defines versioning, changelog sections, and tag shape;
@@ -185,6 +186,9 @@ replacement; old artifacts cannot be relabeled as the corrected output.
    their version, size and SHA-256, and uploads the missing files with Trusted
    Publishing. It then requires both files to match on PyPI before the GitHub job
    attaches the same artifacts and publishes the draft.
+5. Check that the published notes retain the changelog and link to the
+   [SPA pixel art showcase](https://aigengame.xyz/aseprite-automation/) once.
+   The GitHub job adds the link at publication if the draft lacks it.
 
 The publisher depends on successful verification of the draft's reported SHA. A
 generally green branch or a successful job for a different commit is never accepted as

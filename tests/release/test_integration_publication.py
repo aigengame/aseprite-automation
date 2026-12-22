@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tarfile
 import textwrap
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -17,7 +18,8 @@ import pytest
 from scripts.release_distributions import main as verify_distributions
 from tests.support import workflow_step
 
-WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/release.yml"
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOW = ROOT / ".github/workflows/release.yml"
 pytestmark = pytest.mark.skipif(
     os.name == "nt",
     reason="Executes the Linux publication workflow's Bash guards and file/tool composition",
@@ -175,9 +177,14 @@ def test_attestations_do_not_contaminate_the_verified_release_pair(
     assert {path.name: path.read_bytes() for path in dist.iterdir()} == original
 
 
-def test_github_failure_after_pypi_success_resumes_the_same_files(
+def test_github_retry_preserves_the_files_and_adds_the_showcase_once(
     tmp_path: Path,
 ) -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    homepage = project["urls"]["Homepage"]
+    notes = tmp_path / "draft.md"
+    original_notes = "## Changes\n\n* Preserve `$HOME` and **Markdown**."
+    notes.write_text(original_notes)
     dist = tmp_path / "dist"
     dist.mkdir()
     (dist / "aseprite_automation-1.2.3-py3-none-any.whl").write_bytes(b"verified wheel")
@@ -193,11 +200,21 @@ def test_github_failure_after_pypi_success_resumes_the_same_files(
         args = sys.argv[1:]
         with Path('calls.jsonl').open('a') as log:
             log.write(json.dumps(args) + '\\n')
-        if args[:2] == ['release', 'upload']:
+        assert args[2] == 'v1.2.3'
+        assert args[args.index('--repo') + 1] == 'example/spa'
+        if args[:2] == ['release', 'view']:
+            assert args[args.index('--json') + 1] == 'body'
+            assert args[args.index('--template') + 1] == '{{.body}}'
+            sys.stdout.write(Path('draft.md').read_text())
+        elif args[:2] == ['release', 'upload']:
             assert '--clobber' in args
             for name in args[3:5]:
                 assert Path(name).read_bytes().startswith(b'verified ')
         elif args[:2] == ['release', 'edit']:
+            assert '--draft=false' in args and '--latest' in args
+            # The server can accept the edit before the client sees a failure.
+            notes = Path(args[args.index('--notes-file') + 1])
+            Path('draft.md').write_bytes(notes.read_bytes())
             if not Path('failed-once').exists():
                 Path('failed-once').touch()
                 sys.exit(1)
@@ -221,11 +238,15 @@ def test_github_failure_after_pypi_success_resumes_the_same_files(
     failed = run_step("Attach assets and publish the draft", tmp_path, environment)
     assert failed.returncode != 0
     assert not (tmp_path / "published").exists()
+    expected = f"{original_notes}\n\n[SPA pixel art showcase]({homepage})"
+    assert notes.read_text() == expected
     retried = run_step("Attach assets and publish the draft", tmp_path, environment)
     assert retried.returncode == 0, retried.stderr
     assert (tmp_path / "published").exists()
+    assert notes.read_text() == expected
     assert {p.name: p.read_bytes() for p in dist.iterdir()} == original
     calls = [
         json.loads(line) for line in (tmp_path / "calls.jsonl").read_text().splitlines()
     ]
-    assert calls[:2] == calls[2:]
+    assert [args[1] for args in calls[:3]] == ["view", "upload", "edit"]
+    assert calls[:3] == calls[3:]
