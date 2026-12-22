@@ -1,10 +1,12 @@
-"""README freshness is enforced by the same check locally and in Fast tests."""
+"""Check README translations and the showcase links in the published documentation."""
 
 import os
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 import pytest
 
@@ -65,6 +67,18 @@ def test_missing_chinese_readme_fails(readme_repo: Path, args: tuple[str, ...]) 
 def test_repository_translations_match_english() -> None:
     result = run_sync(ROOT, "--check")
     assert result.returncode == 0, result.stderr
+
+
+def test_showcase_links_match_package_homepage() -> None:
+    with (ROOT / "pyproject.toml").open("rb") as metadata:
+        homepage = tomllib.load(metadata)["project"]["urls"]["Homepage"]
+    localized = urljoin(homepage, "/zh" + urlsplit(homepage).path)
+    for document, url in (
+        ("README.md", homepage),
+        ("docs/README.zh-CN.md", localized),
+        ("docs/releasing.md", homepage),
+    ):
+        assert f"]({url})" in (ROOT / document).read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("placement", ["missing", "below-heading", "invalid"])

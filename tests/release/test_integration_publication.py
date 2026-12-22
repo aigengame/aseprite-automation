@@ -177,13 +177,16 @@ def test_attestations_do_not_contaminate_the_verified_release_pair(
     assert {path.name: path.read_bytes() for path in dist.iterdir()} == original
 
 
+@pytest.mark.parametrize("failure", ["reject-edit", "lose-response"])
 def test_github_retry_preserves_the_files_and_adds_the_showcase_once(
-    tmp_path: Path,
+    tmp_path: Path, failure: str
 ) -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
-    homepage = project["urls"]["Homepage"]
+    showcase = f"[SPA pixel art showcase]({project['urls']['Homepage']})"
     notes = tmp_path / "draft.md"
     original_notes = "## Changes\n\n* Preserve `$HOME` and **Markdown**."
+    if failure == "lose-response":
+        original_notes += f"\n* Fix the example `{showcase}`."
     notes.write_text(original_notes)
     dist = tmp_path / "dist"
     dist.mkdir()
@@ -212,13 +215,13 @@ def test_github_retry_preserves_the_files_and_adds_the_showcase_once(
                 assert Path(name).read_bytes().startswith(b'verified ')
         elif args[:2] == ['release', 'edit']:
             assert '--draft=false' in args and '--latest' in args
-            # The server can accept the edit before the client sees a failure.
+            if Path('reject-edit').exists():
+                sys.exit(1)
             notes = Path(args[args.index('--notes-file') + 1])
             Path('draft.md').write_bytes(notes.read_bytes())
-            if not Path('failed-once').exists():
-                Path('failed-once').touch()
-                sys.exit(1)
             Path('published').touch()
+            if Path('lose-response').exists():
+                sys.exit(1)
         else:
             sys.exit(2)
     """)
@@ -235,11 +238,15 @@ def test_github_retry_preserves_the_files_and_adds_the_showcase_once(
         ).returncode
         == 0
     )
+    fault = tmp_path / failure
+    fault.touch()
     failed = run_step("Attach assets and publish the draft", tmp_path, environment)
+    fault.unlink()
     assert failed.returncode != 0
-    assert not (tmp_path / "published").exists()
-    expected = f"{original_notes}\n\n[SPA pixel art showcase]({homepage})"
-    assert notes.read_text() == expected
+    expected = f"{original_notes}\n\n{showcase}"
+    accepted = failure == "lose-response"
+    assert (tmp_path / "published").exists() == accepted
+    assert notes.read_text() == (expected if accepted else original_notes)
     retried = run_step("Attach assets and publish the draft", tmp_path, environment)
     assert retried.returncode == 0, retried.stderr
     assert (tmp_path / "published").exists()

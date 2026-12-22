@@ -362,7 +362,8 @@ jobs:
           homepage='https://aigengame.xyz/aseprite-automation/'
           gh release view "$SPA_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --json body --template '{{.body}}' > release-notes.md
-          if ! grep -Fq "]($homepage)" release-notes.md; then
+          # Ignore inline code examples only when checking the changelog for a link.
+          if ! sed 's/`[^`]*`/ /g' release-notes.md | grep -F "]($homepage)" > /dev/null; then
             printf '\n\n[SPA pixel art showcase](%s)' "$homepage" >> release-notes.md
           fi
           gh release upload "$SPA_RELEASE_TAG" dist/* --clobber \

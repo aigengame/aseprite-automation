@@ -187,8 +187,9 @@ replacement; old artifacts cannot be relabeled as the corrected output.
    Publishing. It then requires both files to match on PyPI before the GitHub job
    attaches the same artifacts and publishes the draft.
 5. Check that the published notes retain the changelog and link to the
-   [SPA pixel art showcase](https://aigengame.xyz/aseprite-automation/) once.
-   The GitHub job adds the link at publication if the draft lacks it.
+   [SPA pixel art showcase](https://aigengame.xyz/aseprite-automation/).
+   The GitHub job checks for an existing Markdown link outside inline code
+   so that a retry does not add a second link.
 
 The publisher depends on successful verification of the draft's reported SHA. A
 generally green branch or a successful job for a different commit is never accepted as
