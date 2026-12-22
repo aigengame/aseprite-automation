@@ -69,16 +69,22 @@ def test_repository_translations_match_english() -> None:
     assert result.returncode == 0, result.stderr
 
 
-def test_showcase_links_match_package_homepage() -> None:
+def test_product_links_match_package_homepage() -> None:
     with (ROOT / "pyproject.toml").open("rb") as metadata:
         homepage = tomllib.load(metadata)["project"]["urls"]["Homepage"]
     localized = urljoin(homepage, "/zh" + urlsplit(homepage).path)
-    for document, url in (
-        ("README.md", homepage),
-        ("docs/README.zh-CN.md", localized),
-        ("docs/releasing.md", homepage),
+    for document, url, label in (
+        ("README.md", homepage, "Product overview"),
+        ("docs/README.zh-CN.md", localized, "产品概览"),
     ):
-        assert f"]({url})" in (ROOT / document).read_text(encoding="utf-8")
+        readme = (ROOT / document).read_text(encoding="utf-8")
+        lines = readme.splitlines()
+        assert f"[spa-home]: {url}" in lines
+        assert f"[{label}][spa-home]" in readme
+        assert any(
+            line.startswith("[![") and line.endswith(")][spa-home]") for line in lines
+        )
+    assert f"]({homepage})" in (ROOT / "docs/releasing.md").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("placement", ["missing", "below-heading", "invalid"])

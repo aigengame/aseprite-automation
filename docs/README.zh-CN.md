@@ -1,10 +1,10 @@
-<!-- spa-readme-i18n: source=README.md sha256=7970ad12d887f3de11da89691107322fe4acb7a80eec785c8fb5b64c79d5e7f0 -->
+<!-- spa-readme-i18n: source=README.md sha256=517c4955a16b8367a79baa0f933427a2a5bb5d724d4f2806c3139fa52ac3af36 -->
 
 # SPA — 面向 AI 智能体的 Aseprite 自动化工具
 
 **简洁易用。稳健可靠。契合构想。**
 
-![SPA：悟空泡温泉，回忆中的大闹天宫化为像素图层与动画帧](https://raw.githubusercontent.com/aigengame/aseprite-automation/2eec52707c2de90127e47f0a8a7d384967bfdd82/docs/assets/hero-wukong-spa-heaven.png)
+[![SPA：悟空泡温泉，回忆中的大闹天宫化为像素图层与动画帧](https://raw.githubusercontent.com/aigengame/aseprite-automation/2eec52707c2de90127e47f0a8a7d384967bfdd82/docs/assets/hero-wukong-spa-heaven.png)][spa-home]
 
 **让 AI 智能体参与像素画和精灵动画的创作、编辑、验证与导出。**
 
@@ -19,9 +19,11 @@ SPA 通过 CLI、Agent Skill 和 MCP 服务，将 Aseprite 接入智能体工作
 
 **阅读语言：** [English](../README.md) · 简体中文
 
-**[像素画作品展示](https://aigengame.xyz/zh/aseprite-automation/)** ·
+**[产品概览][spa-home]** ·
 [快速上手](#quick-start) · [使用指南](https://github.com/aigengame/aseprite-automation/blob/main/docs/usage.md) ·
 [示例项目](#examples) · [MCP 配置](https://github.com/aigengame/aseprite-automation/blob/main/docs/mcp.md)
+
+[spa-home]: https://aigengame.xyz/zh/aseprite-automation/
 
 <a id="tldr"></a>
 ## 一句话开始
